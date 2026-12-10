@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wine Quality Prediction</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            padding: 45px 20px;
+
+            background:
+                radial-gradient(circle at 10% 10%, #57202f 0%, transparent 35%),
+                radial-gradient(circle at 90% 90%, #38202c 0%, transparent 35%),
+                linear-gradient(135deg, #100d12, #21131b, #120e14);
+
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+
+            background: rgba(37, 27, 34, 0.95);
+
+            border: 1px solid rgba(215, 170, 115, 0.25);
+
+            border-radius: 22px;
+
+            padding: 40px;
+
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.5),
+                0 0 30px rgba(114, 47, 55, 0.12);
+
+            animation: appear 0.8s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .wine-icon {
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #d4ad83;
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            color: #f1d2a5;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #b8a8af;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .divider {
+            width: 75px;
+            height: 3px;
+            background: linear-gradient(90deg, #722f37, #e5bd85);
+            margin: 22px auto;
+            border-radius: 10px;
+        }
+
+        .section-heading {
+            color: #e7c79e;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 5px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #e5d7d8;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px;
+
+            background: #181319;
+
+            border: 1px solid #51404a;
+            border-radius: 9px;
+
+            color: #ffffff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+
+            outline: none;
+
+            transition: 0.3s;
+        }
+
+        input::placeholder {
+            color: #786b74;
+        }
+
+        input:hover {
+            border-color: #a66a65;
+        }
+
+        input:focus {
+            border-color: #d4ad83;
+
+            box-shadow: 0 0 0 3px rgba(212, 173, 131, 0.12);
+
+            background: #211a21;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 30px;
+            padding: 16px;
+
+            background: linear-gradient(135deg, #8c3945, #54202f);
+
+            color: #ffffff;
+
+            border: 1px solid #bd7d70;
+            border-radius: 10px;
+
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+
+            letter-spacing: 1px;
+
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #aa5360, #722f37);
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 10px 25px rgba(140, 57, 69, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+
+            text-align: center;
+
+            background: linear-gradient(
+                135deg,
+                rgba(115, 53, 66, 0.25),
+                rgba(212, 173, 131, 0.12)
+            );
+
+            border: 1px solid #b68a67;
+            border-radius: 14px;
+
+            animation: appear 0.6s ease;
+        }
+
+        .result-label {
+            color: #d4ad83;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .result h2 {
+            font-family: 'Playfair Display', serif;
+            color: #f4d5a5;
+            font-size: 30px;
+        }
+
+        .result-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 35px;
+            padding-top: 20px;
+
+            border-top: 1px solid #493640;
+
+            color: #887b83;
+            font-size: 12px;
+        }
+
+        .footer span {
+            color: #d4ad83;
+        }
+
+        @media (max-width: 650px) {
+
+            body {
+                padding: 20px 12px;
+            }
+
+            .container {
+                padding: 25px 18px;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .description {
+                font-size: 13px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <div class="wine-icon">🍷</div>
+
+        <div class="subtitle">
+            Machine Learning Application
+        </div>
+
+        <h1>Wine Quality Prediction</h1>
+
+        <div class="divider"></div>
+
+        <p class="description">
+            Discover the predicted quality of your wine
+            using machine learning. Enter the wine
+            chemical properties below to generate a prediction.
+        </p>
+
+    </div>
+
+    <h3 class="section-heading">
+        ✦ Enter Wine Chemical Properties
+    </h3>
+
+    <form method="POST" action="/">
+
+        <div class="form-grid">
+
+            {% for column in columns %}
+
+            <div class="form-group">
+
+                <label>{{ column.title() }}</label>
+
+                <input
+                    type="number"
+                    step="any"
+                    name="{{ column }}"
+                    placeholder="Enter {{ column }}"
+                    required
+                >
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <button type="submit">
+            ✦ &nbsp; PREDICT WINE QUALITY
+        </button>
+
+    </form>
+
+    {% if prediction is not none %}
+
+    <div class="result">
+
+        <div class="result-icon">🏆</div>
+
+        <div class="result-label">
+            Machine Learning Prediction
+        </div>
+
+        <h2>
+            Wine Quality: {{ prediction }}
+        </h2>
+
+    </div>
+
+    {% endif %}
+
+    <div class="footer">
+        Powered by <span>Machine Learning</span>
+        <br><br>
+        Wine Quality Prediction System
+    </div>
+
+</div>
+
+</body>
+</html>
